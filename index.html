@@ -18,7 +18,7 @@
        1. AUTHENTICATION CARD & NAVIGATION
        Sign-in form with password toggle, session options, and auth links.
        ==================================================================== -->
-  <main class="auth-card">
+  <main class="auth-card" aria-label="Sign in form">
     <!-- Brand logo & home link -->
     <a class="brand" href="index.html">
       <span class="brand-mark">C</span> Contactly
@@ -72,7 +72,8 @@
        ====================================================================== -->
   <div id="toastRoot" class="toast-root" aria-live="polite"></div>
 
-  <!-- Shared storage must load before the authentication handlers -->
+  <!-- Load sql.js + SQLite storage first, authentication handler second -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/auth.js"></script>
 </body>

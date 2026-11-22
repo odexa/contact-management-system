@@ -18,7 +18,7 @@
        1. AUTHENTICATION CARD & NAVIGATION
        Account registration form with strength hint, terms check, and login link.
        ==================================================================== -->
-  <main class="auth-card">
+  <main class="auth-card" aria-label="Create account form">
     <!-- Brand logo & home link -->
     <a class="brand" href="index.html">
       <span class="brand-mark">C</span> Contactly
@@ -34,32 +34,64 @@
       <!-- Profile identity fields -->
       <label>
         Full name
-        <input name="fullName" required maxlength="80" placeholder="Your full name">
+        <input
+          name="fullName"
+          required
+          maxlength="80"
+          autocomplete="name"
+          placeholder="Your full name"
+        >
       </label>
 
       <label>
         Email address
-        <input name="email" type="email" required placeholder="you@example.com">
+        <input
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+          placeholder="you@example.com"
+        >
       </label>
 
       <label>
         Username
-        <input name="username" required minlength="3" maxlength="30" placeholder="Choose a username">
+        <input
+          name="username"
+          required
+          minlength="3"
+          maxlength="30"
+          autocomplete="username"
+          placeholder="Choose a username"
+        >
       </label>
 
       <!-- Password field with show/hide toggle & strength helper text -->
       <label>
         Password
         <div class="password-wrap">
-          <input name="password" type="password" required minlength="8" placeholder="At least 8 characters">
-          <button type="button" class="toggle-password">Show</button>
+          <input
+            name="password"
+            type="password"
+            required
+            minlength="8"
+            autocomplete="new-password"
+            placeholder="At least 8 characters"
+          >
+          <button type="button" class="toggle-password" aria-label="Toggle password visibility">Show</button>
         </div>
         <span class="strength" id="strengthText">Use 8+ characters with letters and numbers.</span>
       </label>
 
       <label>
         Confirm password
-        <input name="confirmPassword" type="password" required placeholder="Re-enter your password">
+        <input
+          name="confirmPassword"
+          type="password"
+          required
+          autocomplete="new-password"
+          placeholder="Re-enter your password"
+        >
       </label>
 
       <!-- Terms consent & form submission -->
@@ -84,7 +116,8 @@
        ====================================================================== -->
   <div id="toastRoot" class="toast-root" aria-live="polite"></div>
 
-  <!-- Shared storage must load before the authentication handlers -->
+  <!-- Load sql.js + SQLite storage first, authentication handler second -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/auth.js"></script>
 </body>

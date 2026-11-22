@@ -8,16 +8,211 @@
    ===================================================================== */
 
 const page = document.body.dataset.page;
-const $ = (s,root=document)=>root.querySelector(s);
-function message(text,error=false){const el=$('#formMessage');if(el){el.textContent=text;el.classList.toggle('error',error);}}
-document.querySelectorAll('.toggle-password').forEach(btn=>btn.addEventListener('click',()=>{const input=btn.parentElement.querySelector('input');input.type=input.type==='password'?'text':'password';btn.textContent=input.type==='password'?'Show':'Hide';}));
-if(Store.currentUser() && (page==='login'||page==='register')) location.href='dashboard.html';
-if(page==='login') $('#loginForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget),identity=f.get('identity').trim().toLowerCase(),password=f.get('password');const user=Store.users().find(u=>u.email.toLowerCase()===identity||u.username.toLowerCase()===identity);if(!user||user.password!==password)return message('Incorrect email/username or password.',true);Store.setSession(user.id,f.get('remember')==='on');location.href='dashboard.html';});
-if(page==='register'){
- const pass=$('#registerForm [name=password]');pass.addEventListener('input',()=>{const v=pass.value,score=[v.length>=8,/[A-Z]/.test(v),/[a-z]/.test(v),/[0-9]/.test(v),/[^A-Za-z0-9]/.test(v)].filter(Boolean).length;$('#strengthText').textContent=['Very weak','Weak','Fair','Good','Strong'][Math.max(0,score-1)];});
- $('#registerForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget),fullName=f.get('fullName').trim(),email=f.get('email').trim().toLowerCase(),username=f.get('username').trim(),password=f.get('password');if(password.length<8)return message('Password must be at least 8 characters.',true);if(password!==f.get('confirmPassword'))return message('Passwords do not match.',true);const users=Store.users();if(users.some(u=>u.email.toLowerCase()===email||u.username.toLowerCase()===username.toLowerCase()))return message('That email or username is already registered.',true);users.push({id:Store.uid(),fullName,email,username,password,avatar:'',createdAt:new Date().toISOString()});Store.saveUsers(users);message('Account created. Redirecting to sign in…');setTimeout(()=>location.href='index.html',900);});
+const $ = (selector, root = document) => root.querySelector(selector);
+
+function message(text, isError = false) {
+  const el = $('#formMessage');
+  if (!el) return;
+  el.textContent = text;
+  el.classList.toggle('error', Boolean(isError));
 }
-if(page==='forgot'){
- let recoveryUser=null;$('#forgotForm').addEventListener('submit',e=>{e.preventDefault();const email=new FormData(e.currentTarget).get('email').trim().toLowerCase();recoveryUser=Store.users().find(u=>u.email.toLowerCase()===email);if(!recoveryUser)return message('No account was found with that email.',true);$('#forgotForm').hidden=true;$('#resetForm').hidden=false;message('Account verified locally. Choose a new password.');});
- $('#resetForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget);if(f.get('password').length<8)return message('Use at least 8 characters.',true);if(f.get('password')!==f.get('confirmPassword'))return message('Passwords do not match.',true);const users=Store.users(),i=users.findIndex(u=>u.id===recoveryUser.id);users[i].password=f.get('password');Store.saveUsers(users);message('Password updated. You can now sign in.');$('#resetForm').hidden=true;setTimeout(()=>location.href='index.html',1200);});
+
+function getPasswordStrengthLabel(password) {
+  if (!password) return '';
+  const checks = [
+    password.length >= 8,
+    /[A-Z]/.test(password),
+    /[a-z]/.test(password),
+    /[0-9]/.test(password),
+    /[^A-Za-z0-9]/.test(password),
+  ];
+  const score = checks.filter(Boolean).length;
+  const labels = ['Very weak', 'Weak', 'Fair', 'Good', 'Strong'];
+  return labels[Math.max(0, Math.min(labels.length - 1, score - 1))];
+}
+
+/* ---------------------------------------------------------------------
+   1. PASSWORD SHOW / HIDE TOGGLES & SESSION REDIRECT
+   --------------------------------------------------------------------- */
+
+document.querySelectorAll('.toggle-password').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const input = btn.parentElement?.querySelector('input');
+    if (!input) return;
+    const isHidden = input.type === 'password';
+    input.type = isHidden ? 'text' : 'password';
+    btn.textContent = isHidden ? 'Hide' : 'Show';
+  });
+});
+
+if (Store.currentUser() && (page === 'login' || page === 'register')) {
+  location.replace('dashboard.html');
+}
+
+/* ---------------------------------------------------------------------
+   2. LOGIN FLOW
+   --------------------------------------------------------------------- */
+
+if (page === 'login') {
+  $('#loginForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const identity = String(formData.get('identity') || '').trim().toLowerCase();
+    const password = String(formData.get('password') || '');
+    const remember = formData.get('remember') === 'on';
+
+    if (!identity || !password) {
+      return message('Enter your email/username and password.', true);
+    }
+
+    const users = Store.users() || [];
+    const user = users.find(
+      (u) =>
+        String(u.email || '').toLowerCase() === identity ||
+        String(u.username || '').toLowerCase() === identity
+    );
+
+    if (!user || user.password !== password) {
+      return message('Incorrect email/username or password.', true);
+    }
+
+    await Store.setSession(user.id, remember);
+    message('Signed in. Redirecting…', false);
+    location.href = 'dashboard.html';
+  });
+}
+
+/* ---------------------------------------------------------------------
+   3. REGISTRATION FLOW
+   --------------------------------------------------------------------- */
+
+if (page === 'register') {
+  const passInput = $('#registerForm [name="password"]');
+  const strengthEl = $('#strengthText');
+
+  passInput?.addEventListener('input', () => {
+    if (strengthEl) {
+      strengthEl.textContent = getPasswordStrengthLabel(passInput.value);
+    }
+  });
+
+  $('#registerForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const fullName = String(formData.get('fullName') || '').trim();
+    const email = String(formData.get('email') || '').trim().toLowerCase();
+    const username = String(formData.get('username') || '').trim();
+    const password = String(formData.get('password') || '');
+    const confirmPassword = String(formData.get('confirmPassword') || '');
+
+    if (!fullName) {
+      return message('Please enter your full name.', true);
+    }
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return message('Please enter a valid email address.', true);
+    }
+
+    if (!username || username.length < 3) {
+      return message('Username must be at least 3 characters.', true);
+    }
+
+    if (password.length < 8) {
+      return message('Password must be at least 8 characters.', true);
+    }
+
+    if (password !== confirmPassword) {
+      return message('Passwords do not match.', true);
+    }
+
+    const users = [...(Store.users() || [])];
+    const duplicate = users.some(
+      (u) =>
+        String(u.email || '').toLowerCase() === email ||
+        String(u.username || '').toLowerCase() === username.toLowerCase()
+    );
+
+    if (duplicate) {
+      return message('That email or username is already registered.', true);
+    }
+
+    users.push({
+      id: Store.uid(),
+      fullName,
+      email,
+      username,
+      password,
+      avatar: '',
+      createdAt: new Date().toISOString(),
+    });
+
+    await Store.saveUsers(users);
+    message('Account created. Redirecting to sign in…', false);
+    setTimeout(() => {
+      location.href = 'index.html';
+    }, 900);
+  });
+}
+
+/* ---------------------------------------------------------------------
+   4. LOCAL PASSWORD RECOVERY FLOW
+   --------------------------------------------------------------------- */
+
+if (page === 'forgot') {
+  let recoveryUser = null;
+  const forgotForm = $('#forgotForm');
+  const resetForm = $('#resetForm');
+
+  forgotForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = String(new FormData(e.currentTarget).get('email') || '').trim().toLowerCase();
+    const users = Store.users() || [];
+    recoveryUser = users.find((u) => String(u.email || '').toLowerCase() === email) || null;
+
+    if (!recoveryUser) {
+      return message('No account was found with that email.', true);
+    }
+
+    if (forgotForm) forgotForm.hidden = true;
+    if (resetForm) resetForm.hidden = false;
+    message('Account verified locally. Choose a new password.', false);
+  });
+
+  resetForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!recoveryUser) {
+      return message('Verify your email address first.', true);
+    }
+
+    const formData = new FormData(e.currentTarget);
+    const password = String(formData.get('password') || '');
+    const confirmPassword = String(formData.get('confirmPassword') || '');
+
+    if (password.length < 8) {
+      return message('Use at least 8 characters.', true);
+    }
+
+    if (password !== confirmPassword) {
+      return message('Passwords do not match.', true);
+    }
+
+    const users = [...(Store.users() || [])];
+    const index = users.findIndex((u) => u.id === recoveryUser.id);
+    if (index === -1) {
+      return message('Account record could not be updated.', true);
+    }
+
+    users[index] = {
+      ...users[index],
+      password,
+      updatedAt: new Date().toISOString(),
+    };
+
+    await Store.saveUsers(users);
+    message('Password updated. You can now sign in.', false);
+    resetForm.hidden = true;
+    setTimeout(() => {
+      location.href = 'index.html';
+    }, 1200);
+  });
 }
