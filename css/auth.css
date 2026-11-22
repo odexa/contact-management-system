@@ -5,7 +5,7 @@
 
 
 /* ==========================================================================
-   1. MAIN CONTAINER & CARD LAYOUT
+1. MAIN CONTAINER & CARD LAYOUT
    ========================================================================== */
 
 /* Full-viewport centered background grid for authentication pages */
@@ -15,6 +15,7 @@
   place-items: center;
   padding: 25px;
   background: #f5f7fa;
+  box-sizing: border-box;
 }
 
 /* Card container holding the form elements */
@@ -24,12 +25,13 @@
   border: 1px solid #e5eaf0;
   border-radius: 15px;
   padding: 38px;
-  box-shadow: 0 12px 40px #243b530c;
+  box-shadow: 0 12px 40px rgba(36, 59, 83, 0.05);
+  box-sizing: border-box;
 }
 
 
 /* ==========================================================================
-   2. TYPOGRAPHY & BRANDING
+2. TYPOGRAPHY & BRANDING
    ========================================================================== */
 
 /* Logo or branding header element */
@@ -41,21 +43,39 @@
 .auth-card h1 {
   font-size: 25px;
   margin: 8px 0;
+  color: #102a43;
 }
 
 /* Subtitle or secondary instructions */
 .auth-card .muted {
   margin: 0 0 25px;
+  color: #627487;
+  font-size: 14px;
+}
+
+/* Global link styles within auth cards */
+.auth-card a {
+  color: #334e68;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.auth-card a:hover {
+  color: #102a43;
+  text-decoration: underline;
 }
 
 /* Helper text explaining policies or terms */
 .notice {
   line-height: 1.5;
+  font-size: 12px;
+  color: #627487;
 }
 
 
 /* ==========================================================================
-   3. FORM CONTROLS & INPUTS
+3. FORM CONTROLS & INPUTS
    ========================================================================== */
 
 /* Vertical stack layout for form fields with uniform gap */
@@ -70,6 +90,7 @@
   gap: 7px;
   font-size: 12px;
   font-weight: 600;
+  color: #334e68;
 }
 
 /* Base text, email, and password input field styling */
@@ -79,23 +100,37 @@
   border-radius: 8px;
   padding: 12px;
   outline: none;
+  box-sizing: border-box;
+  font-size: 14px;
+  color: #102a43;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 /* Focused input highlight state */
-.auth-card input:focus {
+.auth-card input:not([type=checkbox]):focus {
   border-color: #829db7;
-  box-shadow: 0 0 0 3px #627d9818;
+  box-shadow: 0 0 0 3px rgba(98, 125, 152, 0.1);
+}
+
+/* Input error state styling */
+.auth-card input:not([type=checkbox]).error {
+  border-color: #c94c4c;
+}
+
+.auth-card input:not([type=checkbox]).error:focus {
+  box-shadow: 0 0 0 3px rgba(201, 76, 76, 0.12);
 }
 
 /* Wrapper to position the password toggle button over the input field */
 .password-wrap {
   display: flex;
   position: relative;
+  width: 100%;
 }
 
 /* Reserves space on the right side of the password field for the toggle button */
-.password-wrap input {
-  padding-right: 60px !important;
+.auth-card .password-wrap input {
+  padding-right: 60px;
 }
 
 /* Show/Hide password toggle button inside input field */
@@ -108,11 +143,65 @@
   background: none;
   color: #627d98;
   font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 4px;
+  transition: color 0.15s ease;
+}
+
+.toggle-password:hover {
+  color: #243b53;
+}
+
+.toggle-password:focus-visible {
+  outline: 2px solid #829db7;
+  outline-offset: 1px;
 }
 
 
 /* ==========================================================================
-   4. CHECKBOXES & ROW UTILITIES
+4. BUTTONS & ACTIONS
+   ========================================================================== */
+
+/* Primary submit button styling */
+.auth-card button[type="submit"],
+.auth-card .btn-primary {
+  width: 100%;
+  padding: 12px;
+  background: #243b53;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-card button[type="submit"]:hover,
+.auth-card .btn-primary:hover {
+  background: #102a43;
+}
+
+.auth-card button[type="submit"]:focus-visible,
+.auth-card .btn-primary:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(98, 125, 152, 0.3);
+}
+
+.auth-card button[type="submit"]:disabled,
+.auth-card .btn-primary:disabled {
+  background: #bccadc;
+  cursor: not-allowed;
+}
+
+
+/* ==========================================================================
+5. CHECKBOXES & ROW UTILITIES
    ========================================================================== */
 
 /* Horizontal row for alignment (e.g., "Remember me" next to "Forgot password?") */
@@ -130,6 +219,17 @@
   gap: 7px;
   font-size: 11px;
   color: #627487;
+  cursor: pointer;
+  user-select: none;
+}
+
+.check input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  flex-shrink: 0;
+  cursor: pointer;
+  accent-color: #243b53;
 }
 
 /* Fine-tuning margin for terms and conditions checkboxes */
@@ -139,7 +239,7 @@
 
 
 /* ==========================================================================
-   5. MESSAGES, STRENGTH INDICATORS & FOOTERS
+6. MESSAGES, STRENGTH INDICATORS & FOOTERS
    ========================================================================== */
 
 /* Standard status or success message display */

@@ -8,7 +8,7 @@
 
 
 /* ==========================================================================
-   1. DESIGN TOKENS & BASE RESETS
+1. DESIGN TOKENS & BASE RESETS
    ========================================================================== */
 
 :root {
@@ -22,8 +22,14 @@
   --gold: #c18b27;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 body {
@@ -31,11 +37,16 @@ body {
   font-family: 'DM Sans', Arial, sans-serif;
   color: var(--navy);
   background: var(--bg);
+  line-height: 1.45;
 }
 
 a {
   color: #356b9a;
   text-decoration: none;
+}
+
+a:hover {
+  color: var(--navy);
 }
 
 button,
@@ -54,9 +65,14 @@ button {
   cursor: pointer;
 }
 
+:focus-visible {
+  outline: 2px solid #829db7;
+  outline-offset: 2px;
+}
+
 
 /* ==========================================================================
-   2. APP SHELL, SIDEBAR & TOPBAR NAVIGATION
+2. APP SHELL, SIDEBAR & TOPBAR NAVIGATION
    ========================================================================== */
 
 .app-layout {
@@ -73,7 +89,7 @@ button {
   padding: 26px 18px;
   display: flex;
   flex-direction: column;
-  z-index: 5;
+  z-index: 20;
 }
 
 .brand {
@@ -95,6 +111,7 @@ button {
   background: var(--navy);
   color: #fff;
   font-weight: 700;
+  flex-shrink: 0;
 }
 
 .side-label,
@@ -103,6 +120,7 @@ button {
   letter-spacing: 1.5px;
   font-weight: 700;
   color: #9aa7b5;
+  text-transform: uppercase;
 }
 
 .side-label {
@@ -144,6 +162,7 @@ button {
   font-size: 13px;
   font-weight: 600;
   padding: 8px 10px 14px;
+  overflow-wrap: anywhere;
 }
 
 .nav-logout {
@@ -175,7 +194,7 @@ button {
   padding: 0 42px;
   position: sticky;
   top: 0;
-  z-index: 3;
+  z-index: 10;
 }
 
 .topbar > div:first-of-type {
@@ -202,11 +221,18 @@ button {
   border: 0;
   background: none;
   font-size: 20px;
+  color: var(--navy);
+  padding: 6px;
+  border-radius: 8px;
+}
+
+.mobile-menu:hover {
+  background: #edf2f7;
 }
 
 
 /* ==========================================================================
-   3. PAGE STRUCTURE & BUTTONS
+3. PAGE STRUCTURE & BUTTONS
    ========================================================================== */
 
 .page-content {
@@ -264,9 +290,17 @@ button {
   color: var(--navy);
 }
 
+.secondary:hover {
+  background: #dfe7ef;
+}
+
 .danger {
   background: #fff0f0;
   color: var(--red);
+}
+
+.danger:hover {
+  background: #ffe2e2;
 }
 
 .full {
@@ -275,7 +309,7 @@ button {
 
 
 /* ==========================================================================
-   4. STAT CARDS & CONTENT PANELS
+4. STAT CARDS & CONTENT PANELS
    ========================================================================== */
 
 .stats-grid {
@@ -290,7 +324,7 @@ button {
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 12px;
-  box-shadow: 0 3px 14px #243b5308;
+  box-shadow: 0 3px 14px rgba(36, 59, 83, 0.03);
 }
 
 .stat-card {
@@ -352,7 +386,7 @@ button {
 
 
 /* ==========================================================================
-   5. CONTACT LISTS, CATEGORIES & EMPTY STATES
+5. CONTACT LISTS, CATEGORIES & EMPTY STATES
    ========================================================================== */
 
 .contact-list {
@@ -425,6 +459,8 @@ button {
   padding: 7px;
   border-radius: 6px;
   font-size: 16px;
+  display: inline-grid;
+  place-items: center;
 }
 
 .icon-btn:hover {
@@ -464,11 +500,14 @@ button {
 }
 
 .toolbar input:focus,
-input:focus,
-select:focus,
-textarea:focus {
+.toolbar select:focus,
+.inline-form input:focus,
+.form-grid input:focus,
+.modal-form input:focus,
+.modal-form select:focus,
+.modal-form textarea:focus {
   border-color: #829db7;
-  box-shadow: 0 0 0 3px #627d9818;
+  box-shadow: 0 0 0 3px rgba(98, 125, 152, 0.1);
 }
 
 .empty-state {
@@ -516,7 +555,7 @@ textarea:focus {
 
 
 /* ==========================================================================
-   6. SETTINGS FORM & DANGER ZONE
+6. SETTINGS FORM & DANGER ZONE
    ========================================================================== */
 
 .settings-panel {
@@ -569,7 +608,7 @@ textarea:focus {
 
 
 /* ==========================================================================
-   7. TOAST NOTIFICATIONS & MODAL DIALOGS
+7. TOAST NOTIFICATIONS & MODAL DIALOGS
    ========================================================================== */
 
 /* Floating toast container at bottom-right */
@@ -577,19 +616,19 @@ textarea:focus {
   position: fixed;
   right: 22px;
   bottom: 22px;
-  z-index: 20;
+  z-index: 50;
   display: grid;
   gap: 8px;
 }
 
 .toast {
   background: #243b53;
-  color: white;
+  color: #fff;
   padding: 12px 16px;
   border-radius: 8px;
-  box-shadow: 0 8px 25px #0002;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.14);
   font-size: 13px;
-  animation: fade 0.2s;
+  animation: fade 0.2s ease;
 }
 
 .toast.error {
@@ -611,8 +650,8 @@ textarea:focus {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: #172b3d70;
-  z-index: 10;
+  background: rgba(23, 43, 61, 0.44);
+  z-index: 40;
   display: grid;
   place-items: center;
   padding: 18px;
@@ -625,7 +664,7 @@ textarea:focus {
   max-height: 92vh;
   overflow: auto;
   padding: 25px;
-  box-shadow: 0 20px 60px #0003;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
 }
 
 .modal-head {
@@ -660,10 +699,14 @@ textarea:focus {
   align-items: center;
   gap: 8px;
   font-weight: 500;
+  cursor: pointer;
 }
 
 .modal-form .check input {
-  min-width: auto;
+  width: auto;
+  min-width: 0;
+  flex-shrink: 0;
+  margin: 0;
 }
 
 .modal-actions {
