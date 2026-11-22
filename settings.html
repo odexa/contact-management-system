@@ -19,7 +19,7 @@
          1. SIDEBAR NAVIGATION
          Switches between workspace views, preferences, and session controls.
          ==================================================================== -->
-    <aside class="sidebar" id="sidebar">
+    <aside class="sidebar" id="sidebar" aria-label="Primary sidebar">
       <!-- Brand logo & home link -->
       <a class="brand" href="dashboard.html">
         <span class="brand-mark">C</span> Contactly
@@ -44,7 +44,7 @@
       <!-- Active user summary & sign-out action -->
       <div class="sidebar-bottom">
         <div class="mini-user" id="sideUser"></div>
-        <button class="nav-logout" id="logoutBtn">↪ <span>Log out</span></button>
+        <button type="button" class="nav-logout" id="logoutBtn">↪ <span>Log out</span></button>
       </div>
     </aside>
 
@@ -52,11 +52,11 @@
          2. MAIN CONTENT AREA
          Sticky topbar header, profile/password forms, and account deletion.
          ==================================================================== -->
-    <main class="main-area">
+    <main class="main-area" aria-label="Account settings workspace">
 
       <!-- Sticky top header bar -->
       <header class="topbar">
-        <button class="mobile-menu" id="menuBtn" aria-label="Toggle menu">☰</button>
+        <button type="button" class="mobile-menu" id="menuBtn" aria-label="Toggle menu">☰</button>
         <div>
           <span class="muted small">CONTACT MANAGEMENT</span>
           <strong>Settings</strong>
@@ -82,19 +82,19 @@
           <form id="profileForm" class="form-grid">
             <label>
               Full name
-              <input name="fullName" required>
+              <input name="fullName" required autocomplete="name" placeholder="Your full name">
             </label>
             <label>
               Username
-              <input name="username" required minlength="3">
+              <input name="username" required minlength="3" autocomplete="username" placeholder="Choose a username">
             </label>
             <label>
               Email address
-              <input name="email" type="email" required>
+              <input name="email" type="email" required autocomplete="email" placeholder="you@example.com">
             </label>
             <label>
               Profile picture URL (optional)
-              <input name="avatar" placeholder="https://…">
+              <input name="avatar" type="url" placeholder="https://…">
             </label>
             <button class="btn primary" type="submit">Save profile</button>
           </form>
@@ -106,15 +106,15 @@
           <form id="passwordForm" class="form-grid">
             <label>
               Current password
-              <input name="currentPassword" type="password" required>
+              <input name="currentPassword" type="password" required autocomplete="current-password">
             </label>
             <label>
               New password
-              <input name="newPassword" type="password" minlength="8" required>
+              <input name="newPassword" type="password" minlength="8" required autocomplete="new-password">
             </label>
             <label>
               Confirm new password
-              <input name="confirmPassword" type="password" required>
+              <input name="confirmPassword" type="password" required autocomplete="new-password">
             </label>
             <button class="btn primary" type="submit">Update password</button>
           </form>
@@ -127,7 +127,7 @@
               <h2>Delete account</h2>
               <p class="muted">Permanently deletes this account and its contacts from this browser.</p>
             </div>
-            <button class="btn danger" id="deleteAccountBtn">Delete account</button>
+            <button type="button" class="btn danger" id="deleteAccountBtn">Delete account</button>
           </div>
 
         </section>
@@ -143,7 +143,8 @@
   <div id="modalRoot"></div>
   <div id="toastRoot" class="toast-root" aria-live="polite"></div>
 
-  <!-- Load storage layer first, shared app shell second, page logic third -->
+  <!-- Load sql.js + SQLite storage first, shared app shell second, page logic third -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/app.js"></script>
   <script src="js/settings.js"></script>
