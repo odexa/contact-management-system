@@ -45,9 +45,12 @@ document.querySelectorAll('.toggle-password').forEach((btn) => {
   });
 });
 
-if (Store.currentUser() && (page === 'login' || page === 'register')) {
-  location.replace('dashboard.html');
-}
+(async () => {
+  await Store.ready();
+  if (Store.currentUser() && (page === 'login' || page === 'register')) {
+    location.replace('dashboard.html');
+  }
+})();
 
 /* ---------------------------------------------------------------------
    2. LOGIN FLOW
@@ -56,6 +59,8 @@ if (Store.currentUser() && (page === 'login' || page === 'register')) {
 if (page === 'login') {
   $('#loginForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    await Store.ready();
+
     const formData = new FormData(e.currentTarget);
     const identity = String(formData.get('identity') || '').trim().toLowerCase();
     const password = String(formData.get('password') || '');
@@ -98,6 +103,8 @@ if (page === 'register') {
 
   $('#registerForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    await Store.ready();
+
     const formData = new FormData(e.currentTarget);
     const fullName = String(formData.get('fullName') || '').trim();
     const email = String(formData.get('email') || '').trim().toLowerCase();
@@ -163,8 +170,10 @@ if (page === 'forgot') {
   const forgotForm = $('#forgotForm');
   const resetForm = $('#resetForm');
 
-  forgotForm?.addEventListener('submit', (e) => {
+  forgotForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    await Store.ready();
+
     const email = String(new FormData(e.currentTarget).get('email') || '').trim().toLowerCase();
     const users = Store.users() || [];
     recoveryUser = users.find((u) => String(u.email || '').toLowerCase() === email) || null;
@@ -180,6 +189,8 @@ if (page === 'forgot') {
 
   resetForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    await Store.ready();
+
     if (!recoveryUser) {
       return message('Verify your email address first.', true);
     }
