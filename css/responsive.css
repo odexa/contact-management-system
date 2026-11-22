@@ -1,0 +1,151 @@
+/* ==========================================================================
+   RESPONSIVE NAVIGATION AND LAYOUT
+   Collapses the sidebar and multi-column grids for tablet and mobile screens.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. TABLET & SMALL DESKTOP BREAKPOINT (max-width: 850px)
+   ========================================================================== */
+
+@media (max-width: 850px) {
+
+  /* --- 1A. Off-Canvas Sidebar Navigation --- */
+
+  /* Slide sidebar off-screen to the left by default */
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.2s;
+  }
+
+  /* Reveal sidebar drawer when toggled open */
+  .sidebar.open {
+    transform: translateX(0);
+    box-shadow: 10px 0 30px #0002;
+  }
+
+  /* Expand main content area to full width since sidebar is hidden */
+  .main-area {
+    margin-left: 0;
+  }
+
+  /* Show hamburger / mobile menu trigger button */
+  .mobile-menu {
+    display: block;
+  }
+
+  /* --- 1B. Topbar, Page Spacing & Stats Grid --- */
+
+  /* Tighten horizontal padding and item spacing in top bar */
+  .topbar {
+    padding: 0 20px;
+    gap: 15px;
+  }
+
+  /* Adjust outer content padding for narrower viewports */
+  .page-content {
+    padding: 28px 20px;
+  }
+
+  /* Reduce gap between metric cards */
+  .stats-grid {
+    gap: 10px;
+  }
+
+  /* Compact padding inside stat cards */
+  .stat-card {
+    padding: 16px;
+  }
+
+  /* Scale down large stat figures to prevent overflow */
+  .stat-card strong {
+    font-size: 25px;
+  }
+}
+
+
+/* ==========================================================================
+   2. MOBILE BREAKPOINT (max-width: 600px)
+   ========================================================================== */
+
+@media (max-width: 600px) {
+
+  /* --- 2A. Page Header & Metric Grid --- */
+
+  /* Stack page title and header actions vertically */
+  .page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  /* Slightly reduce main page heading size */
+  .page-heading h1 {
+    font-size: 23px;
+  }
+
+  /* Switch stats grid to a single vertical column */
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* --- 2B. Toolbars, Lists & Panels --- */
+
+  /* Stack filter/search toolbar controls vertically */
+  .toolbar {
+    flex-direction: column;
+  }
+
+  /* Tighten spacing inside contact list rows */
+  .contact-row {
+    gap: 9px;
+  }
+
+  /* Hide secondary contact metadata to save horizontal space */
+  .contact-meta {
+    display: none;
+  }
+
+  /* Push row action buttons to the right edge */
+  .actions {
+    margin-left: auto;
+  }
+
+  /* Reduce padding inside container panels */
+  .panel {
+    padding: 16px;
+  }
+
+  /* --- 2C. Forms, Modals & Detail Grids --- */
+
+  /* Collapse multi-column form and detail layouts into one column */
+  .form-grid,
+  .modal-form,
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Reset spanning items to fit single-column grid track */
+  .modal-form .wide,
+  .modal-actions,
+  .detail-grid {
+    grid-column: 1;
+  }
+
+  /* --- 2D. Danger Zone, Auth Card & Header User Info --- */
+
+  /* Stack destructive action warnings and buttons vertically */
+  .danger-zone {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  /* Compact card padding on narrow screens */
+  .auth-card {
+    padding: 27px 22px;
+  }
+
+  /* Hide user profile chip in topbar on small phones */
+  .top-user {
+    display: none;
+  }
+}
