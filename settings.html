@@ -96,6 +96,20 @@
               Profile picture URL (optional)
               <input name="avatar" type="url" placeholder="https://…">
             </label>
+            <div class="wide">
+              <label>
+                Or upload profile picture (PNG, JPG, GIF, WEBP · max 1.5 MB)
+                <input
+                  type="file"
+                  id="avatarFile"
+                  accept="image/png,image/jpeg,image/gif,image/webp"
+                >
+              </label>
+              <div style="display:flex;align-items:center;gap:12px;margin-top:10px;">
+                <div class="avatar" id="avatarPreview" aria-label="Avatar preview"></div>
+                <button type="button" class="btn secondary" id="clearAvatarBtn">Remove photo</button>
+              </div>
+            </div>
             <button class="btn primary" type="submit">Save profile</button>
           </form>
 
