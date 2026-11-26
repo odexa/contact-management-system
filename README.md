@@ -40,8 +40,9 @@ cd "C:\Users\DELL\Documents\CS 3RD YEAR\contact-management-system"
 Install server dependencies and start the Express server:
 PowerShell
 cd server
-
+npx expo install react-dom
 Open http://localhost:3000/contacts.html (or http://localhost:3000/index.html) in your web browser.
 npm install
 node server.js
+npx expo start
 Open http://localhost:3000/contacts.html (or http://localhost:3000/index.html) in your web browser.
